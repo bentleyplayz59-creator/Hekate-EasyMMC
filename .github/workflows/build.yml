@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 concurrency:
   group: build-${{ github.workflow }}-${{ github.ref }}
@@ -20,45 +21,113 @@ jobs:
   build:
     name: Compile Hekate and Nyx
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Cache APT packages
+        uses: actions/cache@v4
+        with:
+          path: /var/cache/apt/archives
+          key: apt-${{ runner.os }}-ubuntu-22.04-build-deps-v1
 
       - name: Install build dependencies
         run: |
+          set -euxo pipefail
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential ca-certificates curl git wget gnupg zip
+          sudo apt-get install -y --no-install-recommends \
+            build-essential ca-certificates curl git wget gnupg zip
 
       - name: Configure devkitPro package repository
         shell: bash
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           sudo mkdir -p /usr/share/keyrings
-          sudo wget -U "dkp apt" -O /usr/share/keyrings/devkitpro-pub.gpg https://apt.devkitpro.org/devkitpro-pub.gpg
-          echo "deb [signed-by=/usr/share/keyrings/devkitpro-pub.gpg] https://apt.devkitpro.org stable main" | sudo tee /etc/apt/sources.list.d/devkitpro.list
+          sudo wget -nv -O /usr/share/keyrings/devkitpro-pub.gpg \
+            https://apt.devkitpro.org/devkitpro-pub.gpg
+          echo "deb [signed-by=/usr/share/keyrings/devkitpro-pub.gpg] https://apt.devkitpro.org stable main" \
+            | sudo tee /etc/apt/sources.list.d/devkitpro.list
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends devkitpro-pacman
           if [ ! -e /etc/mtab ]; then
             sudo ln -s /proc/self/mounts /etc/mtab
           fi
+          echo "devkitPro package manager:"
+          command -v dkp-pacman
+          dkp-pacman --version || true
+
+      - name: Restore devkitPro toolchain cache
+        uses: actions/cache@v4
+        id: devkitpro-cache
+        with:
+          path: /opt/devkitpro
+          key: devkitpro-${{ runner.os }}-ubuntu-22.04-devkitarm-v1
 
       - name: Install devkitARM toolchain
-        run: |
-          set -euo pipefail
-          sudo dkp-pacman -Syy --noconfirm
-          sudo dkp-pacman -S --needed --noconfirm devkitARM
-
-      - name: Compile Hekate and Nyx
+        if: steps.devkitpro-cache.outputs.cache-hit != 'true'
         shell: bash
         run: |
-          set -euo pipefail
+          set -euxo pipefail
+          sudo dkp-pacman -Sy --noconfirm
+          sudo dkp-pacman -S --needed --noconfirm devkitARM
+
+      - name: Diagnose toolchain and compile
+        id: compile
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          set -x
+
           export DEVKITPRO=/opt/devkitpro
           export DEVKITARM="$DEVKITPRO/devkitARM"
           export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
-          arm-none-eabi-gcc --version
-          make -j2
-          test -s output/hekate.bin
-          test -s output/nyx.bin
+
+          {
+            echo "===== Build environment ====="
+            date -u
+            uname -a
+            echo "Working directory: $PWD"
+            echo "DEVKITPRO=$DEVKITPRO"
+            echo "DEVKITARM=$DEVKITARM"
+            echo "PATH=$PATH"
+            echo
+            echo "===== Toolchain directories ====="
+            ls -lah "$DEVKITPRO" || true
+            ls -lah "$DEVKITARM" || true
+            ls -lah "$DEVKITARM/bin" || true
+            echo
+            echo "===== Compiler lookup ====="
+            command -v arm-none-eabi-gcc
+            arm-none-eabi-gcc --version
+            command -v arm-none-eabi-ld
+            arm-none-eabi-ld --version | head -n 2
+            echo
+            echo "===== Make version ====="
+            make --version | head -n 2
+            echo
+            echo "===== Source tree ====="
+            git rev-parse --short HEAD
+            git status --short
+            ls -lah
+            echo
+            echo "===== Build ====="
+          } 2>&1 | tee build.log
+
+          make -j"$(nproc)" V=1 2>&1 | tee -a build.log
+
+          {
+            echo
+            echo "===== Output verification ====="
+            ls -lah output
+            test -s output/hekate.bin
+            test -s output/nyx.bin
+            file output/hekate.bin output/nyx.bin
+            sha256sum output/hekate.bin output/nyx.bin
+          } 2>&1 | tee -a build.log
+
           mkdir -p release
           cp output/hekate.bin release/hekate.bin
           cp output/nyx.bin release/nyx.bin
@@ -74,6 +143,7 @@ jobs:
           (cd release && zip -9 ../Hekate-EasyMMC-build.zip hekate.bin nyx.bin README.txt)
 
       - name: Upload compiled files
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: Hekate-EasyMMC-${{ github.sha }}
@@ -82,4 +152,13 @@ jobs:
             output/nyx.bin
             Hekate-EasyMMC-build.zip
           if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload diagnostic build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hekate-EasyMMC-build-log-${{ github.run_id }}
+          path: build.log
+          if-no-files-found: warn
           retention-days: 30
