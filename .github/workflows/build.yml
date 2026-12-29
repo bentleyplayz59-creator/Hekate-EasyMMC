@@ -1,0 +1,73 @@
+name: Build Hekate EasyMMC
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compile Hekate and Nyx
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential ca-certificates curl git
+
+      - name: Install devkitARM
+        run: |
+          curl -L https://apt.devkitpro.org/install-devkitpro-pacman -o /tmp/install-devkitpro-pacman
+          chmod +x /tmp/install-devkitpro-pacman
+          sudo /tmp/install-devkitpro-pacman
+          sudo dkp-pacman -Sy --noconfirm
+          sudo dkp-pacman -S --noconfirm devkitARM
+
+      - name: Compile
+        shell: bash
+        run: |
+          set -euo pipefail
+          export DEVKITPRO=/opt/devkitpro
+          export DEVKITARM="$DEVKITPRO/devkitARM"
+          make -j2
+          test -s output/hekate.bin
+          test -s output/nyx.bin
+          mkdir -p release
+          cp output/hekate.bin release/hekate.bin
+          cp output/nyx.bin release/nyx.bin
+          cat > release/README.txt <<'EOF'
+          Hekate EasyMMC custom build
+          
+          hekate.bin - Hekate bootloader payload
+          nyx.bin    - Nyx graphical interface
+          
+          This build contains the EasyMMC touchscreen button-order change.
+          Keep your existing SD card files backed up before replacing boot files.
+          EOF
+          cd release
+          zip -9 ../Hekate-EasyMMC-build.zip hekate.bin nyx.bin README.txt
+
+      - name: Upload compiled files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hekate-EasyMMC-${{ github.sha }}
+          path: |
+            output/hekate.bin
+            output/nyx.bin
+            Hekate-EasyMMC-build.zip
+          if-no-files-found: error
+          retention-days: 30
