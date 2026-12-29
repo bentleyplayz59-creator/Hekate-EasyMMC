@@ -27,22 +27,35 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential ca-certificates curl git
+          sudo apt-get install -y --no-install-recommends build-essential ca-certificates curl git wget gnupg zip
 
-      - name: Install devkitARM
+      - name: Configure devkitPro package repository
+        shell: bash
         run: |
-          curl -L https://apt.devkitpro.org/install-devkitpro-pacman -o /tmp/install-devkitpro-pacman
-          chmod +x /tmp/install-devkitpro-pacman
-          sudo /tmp/install-devkitpro-pacman
-          sudo dkp-pacman -Sy --noconfirm
-          sudo dkp-pacman -S --noconfirm devkitARM
+          set -euo pipefail
+          sudo mkdir -p /usr/share/keyrings
+          sudo wget -U "dkp apt" -O /usr/share/keyrings/devkitpro-pub.gpg https://apt.devkitpro.org/devkitpro-pub.gpg
+          echo "deb [signed-by=/usr/share/keyrings/devkitpro-pub.gpg] https://apt.devkitpro.org stable main" | sudo tee /etc/apt/sources.list.d/devkitpro.list
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends devkitpro-pacman
+          if [ ! -e /etc/mtab ]; then
+            sudo ln -s /proc/self/mounts /etc/mtab
+          fi
 
-      - name: Compile
+      - name: Install devkitARM toolchain
+        run: |
+          set -euo pipefail
+          sudo dkp-pacman -Syy --noconfirm
+          sudo dkp-pacman -S --needed --noconfirm devkitARM
+
+      - name: Compile Hekate and Nyx
         shell: bash
         run: |
           set -euo pipefail
           export DEVKITPRO=/opt/devkitpro
           export DEVKITARM="$DEVKITPRO/devkitARM"
+          export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
+          arm-none-eabi-gcc --version
           make -j2
           test -s output/hekate.bin
           test -s output/nyx.bin
@@ -51,15 +64,14 @@ jobs:
           cp output/nyx.bin release/nyx.bin
           cat > release/README.txt <<'EOF'
           Hekate EasyMMC custom build
-          
+
           hekate.bin - Hekate bootloader payload
           nyx.bin    - Nyx graphical interface
-          
-          This build contains the EasyMMC touchscreen button-order change.
-          Keep your existing SD card files backed up before replacing boot files.
+
+          This build includes the EasyMMC touchscreen button-order change.
+          Back up your SD card before replacing existing boot files.
           EOF
-          cd release
-          zip -9 ../Hekate-EasyMMC-build.zip hekate.bin nyx.bin README.txt
+          (cd release && zip -9 ../Hekate-EasyMMC-build.zip hekate.bin nyx.bin README.txt)
 
       - name: Upload compiled files
         uses: actions/upload-artifact@v4
