@@ -320,11 +320,11 @@ static lv_res_t _create_emummc_action(lv_obj_t * btns, const char * txt)
 	switch (btn_idx)
 	{
 	case 0:
-		lv_obj_set_style(bg, &lv_style_transp);
-		_create_window_emummc();
+		_create_mbox_emummc_raw();
 		break;
 	case 1:
-		_create_mbox_emummc_raw();
+		lv_obj_set_style(bg, &lv_style_transp);
+		_create_window_emummc();
 		break;
 	}
 
@@ -342,7 +342,7 @@ static lv_res_t _create_mbox_emummc_create(lv_obj_t *btn)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char * mbox_btn_map[] = { "\222SD File", "\222SD Partition", "\222Cancel", "" };
+	static const char * mbox_btn_map[] = { "\222SD Partition", "\222SD File", "\222Cancel", "" };
 	lv_obj_t * mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 6);
