@@ -46,7 +46,7 @@ jobs:
         run: |
           set -euxo pipefail
           sudo mkdir -p /usr/share/keyrings
-          sudo wget -nv -O /usr/share/keyrings/devkitpro-pub.gpg \
+          sudo wget -nv -U 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36' -O /usr/share/keyrings/devkitpro-pub.gpg \
             https://apt.devkitpro.org/devkitpro-pub.gpg
           echo "deb [signed-by=/usr/share/keyrings/devkitpro-pub.gpg] https://apt.devkitpro.org stable main" \
             | sudo tee /etc/apt/sources.list.d/devkitpro.list
