@@ -234,7 +234,7 @@ static void _save_fb_to_bmp()
 	lv_mbox_set_text(mbox, SYMBOL_CAMERA"  #FFDD00 Saving screenshot...#");
 	lv_obj_set_width(mbox, LV_DPI * 4);
 	lv_obj_set_top(mbox, true);
-	lv_obj_align(mbox, NULL, LV_ALIGN_IN_TOP_LEFT, 0, 0);
+	lv_obj_align(mbox, NULL, LV_ALIGN_IN_TOP_MID, 0, NYX_WORKSPACE_PADDING);
 
 	// Capture effect.
 	display_backlight_brightness(255, 100);
