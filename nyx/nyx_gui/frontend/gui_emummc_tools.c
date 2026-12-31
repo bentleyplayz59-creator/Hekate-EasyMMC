@@ -107,7 +107,7 @@ static void _create_window_emummc()
 	emmc_tool_gui_ctxt.label_info = label_info;
 
 	lv_obj_t *bar = lv_bar_create(h1, NULL);
-	lv_obj_set_size(bar, LV_DPI * 38 / 10, LV_DPI / 5);
+	lv_obj_set_size(bar, LV_DPI * 3, LV_DPI / 5);
 	lv_bar_set_range(bar, 0, 100);
 	lv_bar_set_value(bar, 0);
 	lv_obj_align(bar, label_info, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 8);
@@ -921,14 +921,14 @@ out0:;
 	static lv_style_t h_style;
 	lv_style_copy(&h_style, &lv_style_transp);
 	h_style.body.padding.inner = 0;
-	h_style.body.padding.hor = LV_DPI - (LV_DPI / 4);
+	h_style.body.padding.hor = LV_DPI / 7;
 	h_style.body.padding.ver = LV_DPI / 6;
 
 	// Create SD Raw Partitions container.
 	lv_obj_t *h1 = lv_cont_create(win, NULL);
 	lv_cont_set_style(h1, &h_style);
 	lv_cont_set_fit(h1, false, true);
-	lv_obj_set_width(h1, (LV_HOR_RES / 9) * 4);
+	lv_obj_set_width(h1, (LV_HOR_RES * 2 / 5));
 	lv_obj_set_click(h1, false);
 	lv_cont_set_layout(h1, LV_LAYOUT_OFF);
 
@@ -981,7 +981,7 @@ out0:;
 		if (!raw_btn_idx)
 		{
 			lv_btn_set_fit(btn, false, true);
-			lv_obj_set_width(btn, LV_DPI * 3);
+			lv_obj_set_width(btn, LV_DPI * 2);
 			lv_obj_align(btn, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 2, LV_DPI / 5);
 		}
 		else
@@ -1003,7 +1003,7 @@ out0:;
 	lv_obj_t *h2 = lv_cont_create(win, NULL);
 	lv_cont_set_style(h2, &h_style);
 	lv_cont_set_fit(h2, false, true);
-	lv_obj_set_width(h2, (LV_HOR_RES / 9) * 4);
+	lv_obj_set_width(h2, (LV_HOR_RES * 2 / 5));
 	lv_obj_set_click(h2, false);
 	lv_cont_set_layout(h2, LV_LAYOUT_OFF);
 	lv_obj_align(h2, h1, LV_ALIGN_OUT_RIGHT_TOP, LV_DPI * 17 / 29, 0);
@@ -1066,14 +1066,14 @@ lv_res_t create_win_emummc_tools(lv_obj_t *btn)
 	static lv_style_t h_style;
 	lv_style_copy(&h_style, &lv_style_transp);
 	h_style.body.padding.inner = 0;
-	h_style.body.padding.hor = LV_DPI - (LV_DPI / 4);
+	h_style.body.padding.hor = LV_DPI / 7;
 	h_style.body.padding.ver = LV_DPI / 9;
 
 	// Create emuMMC Info & Selection container.
 	lv_obj_t *h1 = lv_cont_create(win, NULL);
 	lv_cont_set_style(h1, &h_style);
 	lv_cont_set_fit(h1, false, true);
-	lv_obj_set_width(h1, (LV_HOR_RES / 9) * 4);
+	lv_obj_set_width(h1, (LV_HOR_RES * 2 / 5));
 	lv_obj_set_click(h1, false);
 	lv_cont_set_layout(h1, LV_LAYOUT_OFF);
 
@@ -1148,7 +1148,7 @@ lv_res_t create_win_emummc_tools(lv_obj_t *btn)
 	lv_obj_t *h2 = lv_cont_create(win, NULL);
 	lv_cont_set_style(h2, &h_style);
 	lv_cont_set_fit(h2, false, true);
-	lv_obj_set_width(h2, (LV_HOR_RES / 9) * 4);
+	lv_obj_set_width(h2, (LV_HOR_RES * 2 / 5));
 	lv_obj_set_click(h2, false);
 	lv_cont_set_layout(h2, LV_LAYOUT_OFF);
 	lv_obj_align(h2, h1, LV_ALIGN_OUT_RIGHT_TOP, LV_DPI * 17 / 29, 0);

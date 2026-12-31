@@ -191,7 +191,7 @@ static void _create_autoboot_window()
 	static lv_style_t h_style;
 	lv_style_copy(&h_style, &lv_style_transp);
 	h_style.body.padding.inner = 0;
-	h_style.body.padding.hor = LV_DPI - (LV_DPI / 4);
+	h_style.body.padding.hor = LV_DPI / 7;
 	h_style.body.padding.ver = LV_DPI / 6;
 
 	// Main configurations container.
@@ -723,7 +723,7 @@ static lv_res_t _create_window_nyx_colors(lv_obj_t *btn)
 
 	// Create container to keep content inside.
 	lv_obj_t *h1 = lv_cont_create(win, NULL);
-	lv_obj_set_size(h1, LV_DPI * 299 / 25, LV_DPI * 27 / 26);
+	lv_obj_set_size(h1, LV_HOR_RES - LV_DPI, LV_DPI * 27 / 26);
 	color_test.header1 = h1;
 
 	lv_obj_t *acc_label = lv_label_create(h1, NULL);
@@ -751,7 +751,7 @@ static lv_res_t _create_window_nyx_colors(lv_obj_t *btn)
 
 	// Create hue slider.
 	lv_obj_t *h_slider = lv_slider_create(win, NULL);
-	lv_obj_set_width(h_slider, LV_DPI * 213 / 20);
+	lv_obj_set_width(h_slider, LV_HOR_RES * 3 / 5);
 	lv_obj_set_height(h_slider, LV_DPI * 4 / 10);
 	lv_bar_set_range(h_slider, 0, 359);
 	lv_bar_set_value(h_slider, color_test.hue);
@@ -773,7 +773,7 @@ static lv_res_t _create_window_nyx_colors(lv_obj_t *btn)
 
 	// Create red slider.
 	lv_obj_t *r_slider = lv_slider_create(win, NULL);
-	lv_obj_set_width(r_slider, LV_DPI * 85 / 16);
+	lv_obj_set_width(r_slider, LV_HOR_RES * 3 / 5);
 	lv_obj_set_height(r_slider, LV_DPI * 4 / 10);
 	lv_bar_set_range(r_slider, 11, 100);
 	lv_bar_set_value(r_slider, color_test.r);
@@ -818,8 +818,8 @@ static lv_res_t _create_window_nyx_colors(lv_obj_t *btn)
 
 	// Create theme color box.
 	lv_obj_t * bg_box = lv_obj_create(win, NULL);
-	lv_obj_set_size(bg_box, LV_DPI * 10 / 7, LV_DPI * 18 / 13);
-	lv_obj_align(bg_box, r_text_label, LV_ALIGN_OUT_RIGHT_TOP, LV_DPI / 4, 0);
+	lv_obj_set_size(bg_box, LV_DPI, LV_DPI);
+	lv_obj_align(bg_box, r_text_label, LV_ALIGN_OUT_RIGHT_TOP, LV_DPI / 10, 0);
 	lv_obj_set_style(bg_box, &color_test.box_style);
 	color_test.box = bg_box;
 
@@ -828,29 +828,29 @@ static lv_res_t _create_window_nyx_colors(lv_obj_t *btn)
 	lv_obj_t *label_btn = lv_label_create(btn_reset, NULL);
 	lv_label_set_static_text(label_btn, SYMBOL_REFRESH" Grey");
 	lv_btn_set_fit(btn_reset, false, true);
-	lv_obj_set_width(btn_reset, LV_DPI * 5 / 3);
+	lv_obj_set_width(btn_reset, LV_DPI);
 	lv_btn_set_action(btn_reset, LV_BTN_ACTION_CLICK, _preset_bg_reset);
-	lv_obj_align(btn_reset, bg_box, LV_ALIGN_OUT_RIGHT_TOP, LV_DPI / 5, 0);
+	lv_obj_align(btn_reset, bg_box, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 10);
 	color_test.btn_reset = btn_reset;
 
 	lv_obj_t *btn_black = lv_btn_create(win, btn_reset);
 	label_btn = lv_label_create(btn_black, NULL);
 	lv_label_set_static_text(label_btn, SYMBOL_BRIGHTNESS" Black");
 	lv_btn_set_action(btn_black, LV_BTN_ACTION_CLICK, _preset_bg_black);
-	lv_obj_align(btn_black, btn_reset, LV_ALIGN_OUT_RIGHT_TOP, LV_DPI / 5, 0);
+	lv_obj_align(btn_black, btn_reset, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 10);
 	color_test.btn_black = btn_black;
 
 	lv_obj_t *btn_apply = lv_btn_create(win, btn_reset);
 	label_btn = lv_label_create(btn_apply, NULL);
 	lv_label_set_static_text(label_btn, SYMBOL_LIST" Custom Color");
-	lv_obj_set_width(btn_apply, LV_DPI * 10 / 3 + LV_DPI / 5);
+	lv_obj_set_width(btn_apply, LV_DPI * 13 / 10);
 	lv_btn_set_action(btn_apply, LV_BTN_ACTION_CLICK, _preset_bg_apply);
-	lv_obj_align(btn_apply, btn_reset, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 7);
+	lv_obj_align(btn_apply, btn_black, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 10);
 	color_test.btn_apply = btn_apply;
 
 	// Create sample text.
 	lv_obj_t *h2 = lv_cont_create(win, NULL);
-	lv_obj_set_size(h2, LV_DPI * 12, LV_DPI * 18 / 10);
+	lv_obj_set_size(h2, LV_HOR_RES - LV_DPI, LV_DPI * 18 / 10);
 	lv_obj_align(h2, b_slider, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI * 6 / 25);
 	color_test.header2 = h2;
 
@@ -862,7 +862,7 @@ static lv_res_t _create_window_nyx_colors(lv_obj_t *btn)
 	lv_label_set_static_text(lbl_test,
 		"Lorem ipsum dolor sit amet, consectetur adipisicing elit, "
 		"sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.");
-	lv_obj_set_width(lbl_test, LV_DPI * 261 / 23);
+	lv_obj_set_width(lbl_test, LV_HOR_RES - LV_DPI * 2);
 	lv_obj_align(lbl_test, lbl_sample, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 34);
 	color_test.label = lbl_test;
 
@@ -886,7 +886,7 @@ static lv_res_t _create_window_nyx_colors(lv_obj_t *btn)
 	lv_btn_set_state(btn_test, LV_BTN_STATE_TGL_PR);
 	lv_label_create(btn_test, NULL);
 	lv_btn_set_fit(btn_test, false, true);
-	lv_obj_set_width(btn_test, LV_DPI * 5 / 3);
+	lv_obj_set_width(btn_test, LV_DPI);
 	lv_obj_align(btn_test, lbl_test, LV_ALIGN_OUT_BOTTOM_RIGHT, 0, LV_DPI / 20);
 	lv_obj_set_click(btn_test, false);
 	color_test.button = btn_test;
@@ -1488,7 +1488,7 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 	static lv_style_t h_style;
 	lv_style_copy(&h_style, &lv_style_transp);
 	h_style.body.padding.inner = 0;
-	h_style.body.padding.hor = LV_DPI - (LV_DPI / 4);
+	h_style.body.padding.hor = LV_DPI / 7;
 	h_style.body.padding.ver = LV_DPI / 6;
 
 	// Create containers to keep content inside.
@@ -1553,7 +1553,8 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 		"More Configs");
 	lv_ddlist_set_selected(ddlist, n_cfg.home_screen);
 	lv_ddlist_set_action(ddlist, _home_screen_action);
-	lv_obj_align(ddlist, label_txt, LV_ALIGN_OUT_RIGHT_MID, LV_DPI * 2 / 3, 0);
+	lv_obj_set_width(ddlist, LV_DPI * 2);
+	lv_obj_align(ddlist, label_txt, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 8);
 
 	label_txt2 = lv_label_create(l_cont, NULL);
 	lv_label_set_recolor(label_txt2, true);
@@ -1562,7 +1563,8 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 		"#FF8000 All Configs:# #C7EA46 Combines More configs into Launch empty slots.#\n"
 		"#FF8000 Launch / More Configs:# #C7EA46 Uses the classic divided view.#");
 	lv_obj_set_style(label_txt2, &hint_small_style);
-	lv_obj_align(label_txt2, label_txt, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
+	lv_obj_set_width(label_txt2, LV_HOR_RES * 2 / 5);
+	lv_obj_align(label_txt2, ddlist, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
 	line_sep = lv_line_create(sw_h2, line_sep);
 	lv_obj_align(line_sep, label_txt2, LV_ALIGN_OUT_BOTTOM_LEFT, -(LV_DPI / 4), LV_DPI / 4);
@@ -1622,14 +1624,16 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 		"Full (Slow)\n"
 		"Full (Hashes)");
 	lv_ddlist_set_selected(ddlist2, n_cfg.verification);
-	lv_obj_align(ddlist2, label_txt, LV_ALIGN_OUT_RIGHT_MID, LV_DPI * 3 / 8, 0);
+	lv_obj_set_width(ddlist2, LV_DPI * 2);
+	lv_obj_align(ddlist2, label_txt, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 8);
 	lv_ddlist_set_action(ddlist2, _data_verification_action);
 
 	label_txt2 = lv_label_create(sw_h3, NULL);
 	lv_label_set_static_text(label_txt2, "Set the type of data verification done for backup and restore.\n"
 		"Can be canceled without losing the backup/restore.\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
-	lv_obj_align(label_txt2, label_txt, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
+	lv_obj_set_width(label_txt2, LV_HOR_RES * 2 / 5);
+	lv_obj_align(label_txt2, ddlist2, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
 	line_sep = lv_line_create(sw_h3, line_sep);
 	lv_obj_align(line_sep, label_txt2, LV_ALIGN_OUT_BOTTOM_LEFT, -(LV_DPI / 4), LV_DPI / 4);
@@ -1671,7 +1675,7 @@ void create_tab_options(lv_theme_t *th, lv_obj_t *parent)
 	static lv_style_t h_style;
 	lv_style_copy(&h_style, &lv_style_transp);
 	h_style.body.padding.inner = 0;
-	h_style.body.padding.hor = LV_DPI - (LV_DPI / 4);
+	h_style.body.padding.hor = LV_DPI / 7;
 	h_style.body.padding.ver = LV_DPI / 6;
 
 	// Create containers to keep content inside.
@@ -1748,7 +1752,8 @@ void create_tab_options(lv_theme_t *th, lv_obj_t *parent)
 		"5 seconds\n"
 		"6 seconds");
 	lv_ddlist_set_selected(ddlist, 3);
-	lv_obj_align(ddlist, label_txt, LV_ALIGN_OUT_RIGHT_MID, LV_DPI / 4, 0);
+	lv_obj_set_width(ddlist, LV_DPI * 2);
+	lv_obj_align(ddlist, label_txt, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 8);
 	lv_ddlist_set_action(ddlist, _autoboot_delay_action);
 	lv_ddlist_set_selected(ddlist, h_cfg.bootwait);
 
@@ -1766,7 +1771,8 @@ void create_tab_options(lv_theme_t *th, lv_obj_t *parent)
 		"Set how long to show bootlogo when autoboot is enabled.\n"
 		"#C7EA46 You can press# #FF8000 VOL-# #C7EA46 during that time to enter hekate's menu.#\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
-	lv_obj_align(label_txt2, label_txt, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
+	lv_obj_set_width(label_txt2, LV_HOR_RES * 2 / 5);
+	lv_obj_align(label_txt2, ddlist, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
 	line_sep = lv_line_create(sw_h2, line_sep);
 	lv_obj_align(line_sep, label_txt2, LV_ALIGN_OUT_BOTTOM_LEFT, -(LV_DPI / 4), LV_DPI / 4);
@@ -1810,12 +1816,12 @@ void create_tab_options(lv_theme_t *th, lv_obj_t *parent)
 	lv_obj_align(label_txt, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 4);
 
 	lv_obj_t * slider = lv_slider_create(sw_h3, NULL);
-	lv_obj_set_width(slider, LV_DPI * 80 / 34);
+	lv_obj_set_width(slider, LV_DPI * 12 / 10);
 	//lv_obj_set_height(slider, LV_DPI * 4 / 10);
 	lv_bar_set_range(slider, 30, 220);
 	lv_bar_set_value(slider, h_cfg.backlight);
 	lv_slider_set_action(slider, _slider_brightness_action);
-	lv_obj_align(slider, label_txt, LV_ALIGN_OUT_RIGHT_MID, LV_DPI * 20 / 15, 0);
+	lv_obj_align(slider, label_txt, LV_ALIGN_OUT_RIGHT_MID, LV_DPI / 6, 0);
 
 	label_txt2 = lv_label_create(sw_h3, NULL);
 	lv_label_set_static_text(label_txt2, "Set backlight brightness.\n\n");

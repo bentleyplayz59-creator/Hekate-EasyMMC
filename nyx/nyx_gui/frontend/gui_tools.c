@@ -40,7 +40,7 @@ static lv_obj_t *_create_container(lv_obj_t *parent)
 	static lv_style_t h_style;
 	lv_style_copy(&h_style, &lv_style_transp);
 	h_style.body.padding.inner = 0;
-	h_style.body.padding.hor = LV_DPI - (LV_DPI / 4);
+	h_style.body.padding.hor = LV_DPI / 7;
 	h_style.body.padding.ver = LV_DPI / 6;
 
 	lv_obj_t *h1 = lv_cont_create(parent, NULL);
@@ -678,7 +678,7 @@ static lv_res_t _create_window_usb_tools(lv_obj_t *parent)
 	static lv_style_t h_style;
 	lv_style_copy(&h_style, &lv_style_transp);
 	h_style.body.padding.inner = 0;
-	h_style.body.padding.hor = LV_DPI - (LV_DPI / 4);
+	h_style.body.padding.hor = LV_DPI / 7;
 	h_style.body.padding.ver = LV_DPI / 9;
 
 	// Create USB Mass Storage container.
@@ -1781,6 +1781,7 @@ void create_tab_tools(lv_theme_t *th, lv_obj_t *parent)
 	static lv_style_t tabview_style;
 	lv_style_copy(&tabview_style, th->tabview.btn.rel);
 	tabview_style.body.padding.ver = LV_DPI / 8;
+	tabview_style.body.padding.hor = LV_DPI / 10;
 
 	lv_tabview_set_style(tv, LV_TABVIEW_STYLE_BTN_REL, &tabview_style);
 	if (hekate_bg)

@@ -51,7 +51,7 @@
  *===================*/
 
 /* Horizontal and vertical resolution of the library.*/
-#define LV_HOR_RES          (1280)
+#define LV_HOR_RES          (640)  /* Nyx right-half logical workspace */
 #define LV_VER_RES          (720)
 
 /* Dot Per Inch: used to initialize default sizes. E.g. a button with width = LV_DPI / 2 -> half inch wide

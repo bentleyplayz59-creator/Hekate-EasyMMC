@@ -2244,7 +2244,7 @@ static void _update_partition_bar()
 	lv_obj_realign(part_info.lbl_emu);
 	lv_obj_realign(part_info.lbl_l4t);
 	lv_obj_realign(part_info.lbl_and);
-	lv_obj_align(part_info.cont_lbl, part_info.bar_hos, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI * 11 - LV_DPI / 2, LV_DPI * 9 / 23);
+	lv_obj_align(part_info.cont_lbl, part_info.bar_hos, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI * 4, LV_DPI * 9 / 23);
 }
 
 static lv_res_t _action_slider_emu(lv_obj_t *slider)
@@ -3173,7 +3173,7 @@ lv_res_t create_window_partition_manager(bool emmc)
 	// Create slider type labels.
 	lv_obj_t *cont_lbl_hos = lv_cont_create(h1, NULL);
 	lv_cont_set_fit(cont_lbl_hos, false, true);
-	lv_obj_set_width(cont_lbl_hos, LV_DPI * 17 / 7);
+	lv_obj_set_width(cont_lbl_hos, LV_DPI * 13 / 10);
 	lv_obj_t *lbl_hos = lv_label_create(cont_lbl_hos, NULL);
 	lv_label_set_recolor(lbl_hos, true);
 	lv_label_set_static_text(lbl_hos, !emmc ? "#96FF00 "SYMBOL_DOT" HOS (FAT32):#" :
@@ -3198,7 +3198,7 @@ lv_res_t create_window_partition_manager(bool emmc)
 
 	// Create HOS size slider. Non-interactive.
 	lv_obj_t *slider_bar_hos = lv_bar_create(h1, NULL);
-	lv_obj_set_size(slider_bar_hos, LV_DPI * 7, LV_DPI * 3 / 17);
+	lv_obj_set_size(slider_bar_hos, LV_DPI * 32 / 10, LV_DPI * 3 / 17);
 	lv_bar_set_range(slider_bar_hos, 0, (part_info.total_sct - AU_ALIGN_SECTORS) / SECTORS_PER_GB);
 	lv_bar_set_value(slider_bar_hos, (part_info.total_sct - AU_ALIGN_SECTORS) / SECTORS_PER_GB);
 	lv_bar_set_style(slider_bar_hos, LV_SLIDER_STYLE_BG, &bar_hos_bg);
@@ -3211,7 +3211,7 @@ lv_res_t create_window_partition_manager(bool emmc)
 	{
 		// Create emuMMC size slider.
 		slider_emu = lv_slider_create(h1, NULL);
-		lv_obj_set_size(slider_emu, LV_DPI * 7, LV_DPI / 3);
+		lv_obj_set_size(slider_emu, LV_DPI * 32 / 10, LV_DPI / 3);
 		lv_slider_set_range(slider_emu, EMU_SLIDER_MIN, EMU_SLIDER_MAX);
 		lv_slider_set_value(slider_emu, EMU_SLIDER_MIN);
 		lv_slider_set_style(slider_emu, LV_SLIDER_STYLE_BG, &bar_emu_bg);
@@ -3223,7 +3223,7 @@ lv_res_t create_window_partition_manager(bool emmc)
 
 	// Create L4T size slider.
 	lv_obj_t *slider_l4t = lv_slider_create(h1, NULL);
-	lv_obj_set_size(slider_l4t, LV_DPI * 7, LV_DPI / 3);
+	lv_obj_set_size(slider_l4t, LV_DPI * 32 / 10, LV_DPI / 3);
 	lv_slider_set_range(slider_l4t, 0, (part_info.total_sct - extra_sct) / SECTORS_PER_GB);
 	lv_slider_set_value(slider_l4t, 0);
 	lv_slider_set_style(slider_l4t, LV_SLIDER_STYLE_BG, &bar_l4t_bg);
@@ -3234,7 +3234,7 @@ lv_res_t create_window_partition_manager(bool emmc)
 
 	// Create Android size slider.
 	lv_obj_t *slider_and = lv_slider_create(h1, NULL);
-	lv_obj_set_size(slider_and, LV_DPI * 7, LV_DPI / 3);
+	lv_obj_set_size(slider_and, LV_DPI * 32 / 10, LV_DPI / 3);
 	lv_slider_set_range(slider_and, 0, (part_info.total_sct - extra_sct) / SECTORS_PER_GB - (AND_SYS_SIZE_MB / 1024)); // Subtract android reserved size.
 	lv_slider_set_value(slider_and, 0);
 	lv_slider_set_style(slider_and, LV_SLIDER_STYLE_BG, &bar_and_bg);
@@ -3280,7 +3280,7 @@ lv_res_t create_window_partition_manager(bool emmc)
 	lv_obj_align(lbl_sl_and, lbl_sl_l4t, LV_ALIGN_OUT_BOTTOM_RIGHT, 0, LV_DPI / 3);
 	part_info.lbl_and = lbl_sl_and;
 
-	lv_obj_align(cont_lbl, bar_hos, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI * 11 - LV_DPI / 2, LV_DPI * 9 / 23);
+	lv_obj_align(cont_lbl, bar_hos, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI * 4, LV_DPI * 9 / 23);
 
 	// Set partition manager notes.
 	lv_obj_t *lbl_notes = lv_label_create(h1, NULL);

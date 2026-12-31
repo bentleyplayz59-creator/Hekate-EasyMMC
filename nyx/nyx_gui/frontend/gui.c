@@ -30,6 +30,9 @@
 #include "../config.h"
 #include <libs/fatfs/ff.h>
 
+#define NYX_DISPLAY_WIDTH 1280
+#define NYX_WORKSPACE_X   640
+
 extern volatile boot_cfg_t *b_cfg;
 extern volatile nyx_storage_t *nyx_str;
 
@@ -94,6 +97,11 @@ static void _nyx_disp_init()
 	vic_sfc.height   = 720;
 	vic_sfc.pix_fmt  = VIC_PIX_FORMAT_X8R8G8B8;
 	vic_sfc.rotation = VIC_ROTATION_270;
+
+	// Keep the unused left half of the physical display blank.
+	u32 *fb = (u32 *)NYX_FB2_ADDRESS;
+	for (u32 y = 0; y < 720; y++)
+		memset(fb + y * NYX_DISPLAY_WIDTH, 0, NYX_WORKSPACE_X * sizeof(u32));
 
 	// Set hardware rotation via VIC.
 	vic_init();
@@ -312,7 +320,8 @@ exit:
 static void _disp_fb_flush(int32_t x1, int32_t y1, int32_t x2, int32_t y2, const lv_color_t *color_p)
 {
 	// Draw to intermediate non-rotated framebuffer.
-	gfx_set_rect_pitch((u32 *)NYX_FB2_ADDRESS, (u32 *)color_p, 1280, x1, y1, x2, y2);
+	gfx_set_rect_pitch((u32 *)NYX_FB2_ADDRESS, (u32 *)color_p, NYX_DISPLAY_WIDTH,
+		NYX_WORKSPACE_X + x1, y1, NYX_WORKSPACE_X + x2, y2);
 
 	// Rotate and copy to visible framebuffer.
 	if (disp_init_done)
@@ -356,7 +365,7 @@ static bool _fts_touch_read(lv_indev_data_t *data)
 
 		// Print input debugging in console.
 		gfx_con_getpos(&gfx_con.savedx, &gfx_con.savedy, &gfx_con.savedcol);
-		gfx_con_setpos(32, 638, GFX_COL_AUTO);
+		gfx_con_setpos(NYX_WORKSPACE_X + 32, 638, GFX_COL_AUTO);
 		gfx_con.fntsz = 8;
 		gfx_printf("x: %4d, y: %4d | z: %3d | ", touchpad.x, touchpad.y, touchpad.z);
 		gfx_printf("0: %02X, 1: %02X, 2: %02X, ", touchpad.raw[0], touchpad.raw[1], touchpad.raw[2]);
@@ -368,15 +377,18 @@ static bool _fts_touch_read(lv_indev_data_t *data)
 		return false;
 	}
 
-	// Always set touch points.
-	data->point.x = touchpad.x;
+	// Translate physical touch coordinates into the right-half LVGL workspace.
 	data->point.y = touchpad.y;
-
-	// Decide touch enable.
-	if (touchpad.touch)
-		data->state = LV_INDEV_STATE_PR;
-	else
+	if (touchpad.x < NYX_WORKSPACE_X)
+	{
+		data->point.x = 0;
 		data->state = LV_INDEV_STATE_REL;
+	}
+	else
+	{
+		data->point.x = touchpad.x - NYX_WORKSPACE_X;
+		data->state = touchpad.touch ? LV_INDEV_STATE_PR : LV_INDEV_STATE_REL;
+	}
 
 	return false; // No buffering so no more data read.
 }
@@ -490,7 +502,7 @@ handle_console:
 console:
 		// Print input debugging in console.
 		gfx_con_getpos(&gfx_con.savedx, &gfx_con.savedy, &gfx_con.savedcol);
-		gfx_con_setpos(32, 630, GFX_COL_AUTO);
+		gfx_con_setpos(NYX_WORKSPACE_X + 32, 630, GFX_COL_AUTO);
 		gfx_con.fntsz = 8;
 		gfx_printf("x: %4X, y: %4X | rx: %4X, ry: %4X | b: %06X | c: %d (%d), %d (%d)",
 			jc_pad->lstick_x, jc_pad->lstick_y, jc_pad->rstick_x, jc_pad->rstick_y,
@@ -569,8 +581,8 @@ console:
 	// Ensure value inside screen limits.
 	if (jc_drv_ctx.pos_x < 0)
 		jc_drv_ctx.pos_x = 0;
-	else if (jc_drv_ctx.pos_x > 1279)
-		jc_drv_ctx.pos_x = 1279;
+	else if (jc_drv_ctx.pos_x >= LV_HOR_RES)
+		jc_drv_ctx.pos_x = LV_HOR_RES - 1;
 
 	if (jc_drv_ctx.pos_y < 0)
 		jc_drv_ctx.pos_y = 0;
@@ -1616,31 +1628,29 @@ typedef struct _launch_button_pos_t
 } launch_button_pos_t;
 
 static const launch_button_pos_t launch_button_pos8[8] = {
-	// First row.
-	{  19,  36,   0, 245 },
-	{ 340,  36, 321, 245 },
-	{ 661,  36, 642, 245 },
-	{ 982,  36, 963, 245 },
-	// Second row.
-	{  19, 313,   0, 522 },
-	{ 340, 313, 321, 522 },
-	{ 661, 313, 642, 522 },
-	{ 982, 313, 963, 522 }
+	// Two-column layout. Additional rows are reachable by vertical scrolling.
+	{  19,   36,   0,  245 },
+	{ 340,   36, 321,  245 },
+	{  19,  313,   0,  522 },
+	{ 340,  313, 321,  522 },
+	{  19,  590,   0,  799 },
+	{ 340,  590, 321,  799 },
+	{  19,  867,   0, 1076 },
+	{ 340,  867, 321, 1076 }
 };
 
 static const launch_button_pos_t launch_button_pos10[10] = {
-	// First row.
-	{ 19, 36,  0,  245},
-	{260, 36, 241, 245},
-	{501, 36, 482, 245},
-	{742, 36, 723, 245},
-	{983, 36, 964, 245},
-	// Second row.
-	{ 19, 313,   0, 522},
-	{260, 313, 241, 522},
-	{501, 313, 482, 522},
-	{742, 313, 723, 522},
-	{983, 313, 964, 522}
+	// Two-column layout; five rows remain reachable by vertical scrolling.
+	{  19,   36,   0,  245 },
+	{ 340,   36, 321,  245 },
+	{  19,  313,   0,  522 },
+	{ 340,  313, 321,  522 },
+	{  19,  590,   0,  799 },
+	{ 340,  590, 321,  799 },
+	{  19,  867,   0, 1076 },
+	{ 340,  867, 321, 1076 },
+	{  19, 1144,   0, 1353 },
+	{ 340, 1144, 321, 1353 }
 };
 
 static lv_res_t _create_window_home_launch(lv_obj_t *btn)
@@ -1704,7 +1714,7 @@ static lv_res_t _create_window_home_launch(lv_obj_t *btn)
 	launch_logs_enable = false;
 
 	lv_cont_set_fit(lv_page_get_scrl(lv_win_get_content(win)), false, false);
-	lv_page_set_scrl_height(lv_win_get_content(win), 572);
+	lv_page_set_scrl_height(lv_win_get_content(win), LV_VER_RES * 2);
 
 	lv_btn_ext_t * ext;
 	lv_obj_t *btn_boot_entry;
@@ -2037,15 +2047,15 @@ static void _create_tab_home(lv_theme_t *th, lv_obj_t *parent)
 	s_printf(btn_colored_text, "%s%s", text_color, " "SYMBOL_DOT"#");
 	lv_label_set_text(label_btn, btn_colored_text);
 	lv_btn_set_action(btn_launch, LV_BTN_ACTION_CLICK, _create_window_home_launch);
-	lv_obj_set_size(btn_launch, 256, 256);
-	lv_obj_set_pos(btn_launch, 50, 160);
+	lv_obj_set_size(btn_launch, 220, 200);
+	lv_obj_set_pos(btn_launch, 40, 100);
 	lv_btn_set_layout(btn_launch, LV_LAYOUT_OFF);
 	lv_obj_align(label_btn, NULL, LV_ALIGN_CENTER, 0, -28);
 	lv_obj_t *label_btn2 = lv_label_create(btn_launch, NULL);
 	lv_label_set_recolor(label_btn2, true);
 	s_printf(btn_colored_text, "%s%s", text_color, " Launch#");
 	lv_label_set_text(label_btn2, btn_colored_text);
-	lv_obj_align(label_btn2, NULL, LV_ALIGN_IN_TOP_MID, 0, 174);
+	lv_obj_align(label_btn2, NULL, LV_ALIGN_IN_TOP_MID, 0, 152);
 
 	// More Configs button.
 	lv_obj_t *btn_more_cfg = lv_btn_create(parent, btn_launch);
@@ -2058,8 +2068,8 @@ static void _create_tab_home(lv_theme_t *th, lv_obj_t *parent)
 	label_btn2 = lv_label_create(btn_more_cfg, label_btn2);
 	s_printf(btn_colored_text, "%s%s", text_color, " More Configs#");
 	lv_label_set_text(label_btn2, btn_colored_text);
-	lv_obj_set_pos(btn_more_cfg, 341, 160);
-	lv_obj_align(label_btn2, NULL, LV_ALIGN_IN_TOP_MID, 0, 174);
+	lv_obj_set_pos(btn_more_cfg, 360, 100);
+	lv_obj_align(label_btn2, NULL, LV_ALIGN_IN_TOP_MID, 0, 152);
 
 	// Quick Launch button.
 	// lv_obj_t *btn_quick_launch = lv_btn_create(parent, NULL);
@@ -2092,8 +2102,8 @@ static void _create_tab_home(lv_theme_t *th, lv_obj_t *parent)
 	label_btn2 = lv_label_create(btn_payloads, label_btn2);
 	s_printf(btn_colored_text, "%s%s", text_color, " Payloads#");
 	lv_label_set_text(label_btn2, btn_colored_text);
-	lv_obj_set_pos(btn_payloads, 632, 160);
-	lv_obj_align(label_btn2, NULL, LV_ALIGN_IN_TOP_MID, 0, 174);
+	lv_obj_set_pos(btn_payloads, 40, 340);
+	lv_obj_align(label_btn2, NULL, LV_ALIGN_IN_TOP_MID, 0, 152);
 
 	lv_obj_t *line_sep = lv_line_create(parent, NULL);
 	static const lv_point_t line_pp[] = { {0, 0}, {0, LV_DPI * 3} };
@@ -2109,11 +2119,11 @@ static void _create_tab_home(lv_theme_t *th, lv_obj_t *parent)
 	lv_btn_set_action(btn_emummc, LV_BTN_ACTION_CLICK, create_win_emummc_tools);
 	lv_btn_set_layout(btn_emummc, LV_LAYOUT_OFF);
 	lv_obj_align(label_btn, NULL, LV_ALIGN_CENTER, 0, -28);
-	lv_obj_set_pos(btn_emummc, 959, 160);
+	lv_obj_set_pos(btn_emummc, 360, 340);
 	label_btn2 = lv_label_create(btn_emummc, label_btn2);
 	s_printf(btn_colored_text, "%s%s", text_color, " emuMMC#");
 	lv_label_set_text(label_btn2, btn_colored_text);
-	lv_obj_align(label_btn2, NULL, LV_ALIGN_IN_TOP_MID, 0, 174);
+	lv_obj_align(label_btn2, NULL, LV_ALIGN_IN_TOP_MID, 0, 152);
 
 	// Create bottom right power buttons.
 	lv_obj_t *btn_reboot = lv_btn_create(parent, NULL);
@@ -2399,6 +2409,11 @@ static void _nyx_main_menu(lv_theme_t * th)
 
 	// Add tabview page to screen.
 	lv_obj_t *tv = lv_tabview_create(scr, NULL);
+	static lv_style_t top_tab_btn_style;
+	lv_style_copy(&top_tab_btn_style, th->tabview.btn.rel);
+	top_tab_btn_style.body.padding.hor = LV_DPI / 10;
+	top_tab_btn_style.body.padding.ver = LV_DPI / 12;
+	lv_tabview_set_style(tv, LV_TABVIEW_STYLE_BTN_REL, &top_tab_btn_style);
 	if (hekate_bg)
 	{
 		lv_tabview_set_style(tv, LV_TABVIEW_STYLE_BTN_PR, &tabview_btn_pr);

@@ -516,9 +516,9 @@ void _hw_info_wafer(int die_x, int die_y)
 	lv_obj_t *wafer_img = lv_img_create(lv_scr_act(), NULL);
 	lv_img_set_src(wafer_img, &wafer_desc);
 	if (h_cfg.t210b01)
-		lv_obj_align(wafer_img, NULL, LV_ALIGN_IN_TOP_LEFT, LV_DPI * 58 / 11 - align_off, LV_DPI * 44 / 9 - align_off / 2);
+		lv_obj_align(wafer_img, NULL, LV_ALIGN_IN_TOP_RIGHT, -LV_DPI / 4, LV_DPI * 44 / 9 - align_off / 2);
 	else
-		lv_obj_align(wafer_img, NULL, LV_ALIGN_IN_TOP_LEFT, LV_DPI * 59 / 11 - align_off, LV_DPI * 74 / 15 - align_off / 2);
+		lv_obj_align(wafer_img, NULL, LV_ALIGN_IN_TOP_RIGHT, -LV_DPI / 4, LV_DPI * 74 / 15 - align_off / 2);
 	hw_info->wafer_img = wafer_img;
 
 	lv_obj_t *wafer_txt = lv_label_create(lv_scr_act(), NULL);
@@ -2732,7 +2732,7 @@ static lv_res_t _create_window_sdcard_info_status(lv_obj_t *btn)
 	static const lv_point_t line_pp[] = { {0, 0}, { LV_HOR_RES - (LV_DPI - (LV_DPI / 4)) * 12, 0} };
 	lv_line_set_points(line_sep, line_pp, 2);
 	lv_line_set_style(line_sep, lv_theme_get_current()->line.decor);
-	lv_obj_align(line_sep, desc, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI * 410 / 100, LV_DPI / 7);
+	lv_obj_align(line_sep, desc, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 7);
 
 	lv_obj_t *desc3 = lv_cont_create(win, NULL);
 	lv_obj_set_size(desc3, LV_HOR_RES / 2 / 2 * 2, LV_VER_RES - (LV_DPI * 11 / 8) * 4);
