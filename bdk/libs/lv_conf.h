@@ -205,7 +205,7 @@
  */
 #define LV_FONT_CUSTOM_DECLARE
 
-#define LV_FONT_DEFAULT        &interui_30     /*Always set a default font from the built-in fonts*/
+#define LV_FONT_DEFAULT        &interui_20     /* Compact text for the 640px Nyx workspace */
 
 /*===================
  *  LV_OBJ SETTINGS
