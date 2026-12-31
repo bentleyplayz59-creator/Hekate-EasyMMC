@@ -198,7 +198,7 @@ static void _create_autoboot_window()
 	lv_obj_t *h1 = lv_cont_create(win, NULL);
 	lv_cont_set_style(h1, &h_style);
 	lv_cont_set_fit(h1, false, true);
-	lv_obj_set_width(h1, (LV_HOR_RES / 9) * 4);
+	lv_obj_set_width(h1, (LV_HOR_RES * 2 / 5));
 	lv_obj_set_click(h1, false);
 	lv_cont_set_layout(h1, LV_LAYOUT_OFF);
 
@@ -245,7 +245,7 @@ static void _create_autoboot_window()
 	lv_obj_t *h2 = lv_cont_create(win, NULL);
 	lv_cont_set_style(h2, &h_style);
 	lv_cont_set_fit(h2, false, true);
-	lv_obj_set_width(h2, (LV_HOR_RES / 9) * 4);
+	lv_obj_set_width(h2, (LV_HOR_RES * 2 / 5));
 	lv_obj_set_click(h2, false);
 	lv_cont_set_layout(h2, LV_LAYOUT_OFF);
 	lv_obj_align(h2, h1, LV_ALIGN_OUT_RIGHT_TOP, LV_DPI * 17 / 29, 0);
@@ -1495,14 +1495,14 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 	lv_obj_t * sw_h2 = lv_cont_create(win, NULL);
 	lv_cont_set_style(sw_h2, &h_style);
 	lv_cont_set_fit(sw_h2, false, true);
-	lv_obj_set_width(sw_h2, (LV_HOR_RES / 9) * 4);
+	lv_obj_set_width(sw_h2, (LV_HOR_RES * 2 / 5));
 	lv_obj_set_click(sw_h2, false);
 	lv_cont_set_layout(sw_h2, LV_LAYOUT_OFF);
 
 	lv_obj_t * sw_h3 = lv_cont_create(win, NULL);
 	lv_cont_set_style(sw_h3, &h_style);
 	lv_cont_set_fit(sw_h3, false, true);
-	lv_obj_set_width(sw_h3, (LV_HOR_RES / 9) * 4);
+	lv_obj_set_width(sw_h3, (LV_HOR_RES * 2 / 5));
 	lv_obj_set_click(sw_h3, false);
 	lv_cont_set_layout(sw_h3, LV_LAYOUT_OFF);
 	lv_obj_align(sw_h3, sw_h2, LV_ALIGN_OUT_RIGHT_TOP, LV_DPI * 11 / 25, 0);
@@ -1682,14 +1682,14 @@ void create_tab_options(lv_theme_t *th, lv_obj_t *parent)
 	lv_obj_t * sw_h2 = lv_cont_create(parent, NULL);
 	lv_cont_set_style(sw_h2, &h_style);
 	lv_cont_set_fit(sw_h2, false, true);
-	lv_obj_set_width(sw_h2, (LV_HOR_RES / 9) * 4);
+	lv_obj_set_width(sw_h2, (LV_HOR_RES * 2 / 5));
 	lv_obj_set_click(sw_h2, false);
 	lv_cont_set_layout(sw_h2, LV_LAYOUT_OFF);
 
 	lv_obj_t * sw_h3 = lv_cont_create(parent, NULL);
 	lv_cont_set_style(sw_h3, &h_style);
 	lv_cont_set_fit(sw_h3, false, true);
-	lv_obj_set_width(sw_h3, (LV_HOR_RES / 9) * 4);
+	lv_obj_set_width(sw_h3, (LV_HOR_RES * 2 / 5));
 	lv_obj_set_click(sw_h3, false);
 	lv_cont_set_layout(sw_h3, LV_LAYOUT_OFF);
 

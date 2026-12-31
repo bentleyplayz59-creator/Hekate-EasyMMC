@@ -32,6 +32,7 @@
 
 #define NYX_DISPLAY_WIDTH 1280
 #define NYX_WORKSPACE_X   640
+#define NYX_WORKSPACE_PADDING 12
 
 extern volatile boot_cfg_t *b_cfg;
 extern volatile nyx_storage_t *nyx_str;
@@ -379,7 +380,8 @@ static bool _fts_touch_read(lv_indev_data_t *data)
 
 	// Translate physical touch coordinates into the right-half LVGL workspace.
 	data->point.y = touchpad.y;
-	if (touchpad.x < NYX_WORKSPACE_X)
+	if (touchpad.x < NYX_WORKSPACE_X + NYX_WORKSPACE_PADDING ||
+		touchpad.x >= NYX_WORKSPACE_X + LV_HOR_RES - NYX_WORKSPACE_PADDING)
 	{
 		data->point.x = 0;
 		data->state = LV_INDEV_STATE_REL;
@@ -579,10 +581,10 @@ console:
 	}
 
 	// Ensure value inside screen limits.
-	if (jc_drv_ctx.pos_x < 0)
-		jc_drv_ctx.pos_x = 0;
-	else if (jc_drv_ctx.pos_x >= LV_HOR_RES)
-		jc_drv_ctx.pos_x = LV_HOR_RES - 1;
+	if (jc_drv_ctx.pos_x < NYX_WORKSPACE_PADDING)
+		jc_drv_ctx.pos_x = NYX_WORKSPACE_PADDING;
+	else if (jc_drv_ctx.pos_x >= LV_HOR_RES - NYX_WORKSPACE_PADDING)
+		jc_drv_ctx.pos_x = LV_HOR_RES - NYX_WORKSPACE_PADDING - 1;
 
 	if (jc_drv_ctx.pos_y < 0)
 		jc_drv_ctx.pos_y = 0;
@@ -900,7 +902,8 @@ lv_obj_t *nyx_create_standard_window(const char *win_title, lv_action_t close_ac
 	lv_obj_t *win = lv_win_create(lv_scr_act(), NULL);
 	lv_win_set_title(win, win_title);
 	lv_win_set_style(win, LV_WIN_STYLE_BG, &win_bg_style);
-	lv_obj_set_size(win, LV_HOR_RES, LV_VER_RES);
+	lv_obj_set_size(win, LV_HOR_RES - (NYX_WORKSPACE_PADDING * 2), LV_VER_RES);
+	lv_obj_align(win, NULL, LV_ALIGN_CENTER, 0, 0);
 
 	if (!close_action)
 		close_btn = lv_win_add_btn(win, NULL, SYMBOL_CLOSE" Close", nyx_win_close_action);
@@ -1568,7 +1571,8 @@ static lv_obj_t *create_window_launch(const char *win_title)
 	lv_obj_t *win = lv_win_create(lv_scr_act(), NULL);
 	lv_win_set_title(win, win_title);
 
-	lv_obj_set_size(win, LV_HOR_RES, LV_VER_RES);
+	lv_obj_set_size(win, LV_HOR_RES - (NYX_WORKSPACE_PADDING * 2), LV_VER_RES);
+	lv_obj_align(win, NULL, LV_ALIGN_CENTER, 0, 0);
 
 	if (n_cfg.home_screen && !launch_bg_done && hekate_bg)
 	{
@@ -2177,8 +2181,8 @@ static void _create_status_bar(lv_theme_t * th)
 	status_bar_style.body.shadow.width = 0;
 
 	lv_obj_set_style(status_bar_bg, &status_bar_style);
-	lv_obj_set_size(status_bar_bg, LV_HOR_RES, LV_DPI * 9 / 14);
-	lv_obj_align(status_bar_bg, NULL, LV_ALIGN_IN_BOTTOM_LEFT, 0, 0);
+	lv_obj_set_size(status_bar_bg, LV_HOR_RES - (NYX_WORKSPACE_PADDING * 2), LV_DPI * 9 / 14);
+	lv_obj_align(status_bar_bg, NULL, LV_ALIGN_IN_BOTTOM_MID, 0, 0);
 
 	// Battery percentages.
 	lv_obj_t *lbl_battery = lv_label_create(status_bar_bg, NULL);
@@ -2420,7 +2424,8 @@ static void _nyx_main_menu(lv_theme_t * th)
 		lv_tabview_set_style(tv, LV_TABVIEW_STYLE_BTN_TGL_PR, &tabview_btn_tgl_pr);
 	}
 	lv_tabview_set_sliding(tv, false);
-	lv_obj_set_size(tv, LV_HOR_RES, LV_VER_RES);
+	lv_obj_set_size(tv, LV_HOR_RES - (NYX_WORKSPACE_PADDING * 2), LV_VER_RES);
+	lv_obj_align(tv, NULL, LV_ALIGN_CENTER, 0, 0);
 
 	// Add all tabs content.
 	char version[32];

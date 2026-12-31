@@ -771,13 +771,13 @@ static lv_res_t _create_window_usb_tools(lv_obj_t *parent)
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, btn_emu_gpp, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
-	lv_obj_t *h_write = lv_cont_create(win, NULL);
+	lv_obj_t *h_write = lv_cont_create(h1, NULL);
 	lv_cont_set_style(h_write, &h_style);
 	lv_cont_set_fit(h_write, false, true);
 	lv_obj_set_width(h_write, (LV_HOR_RES / 9) * 2);
 	lv_obj_set_click(h_write, false);
 	lv_cont_set_layout(h_write, LV_LAYOUT_OFF);
-	lv_obj_align(h_write, label_txt2, LV_ALIGN_OUT_RIGHT_MID, LV_DPI / 10, 0);
+	lv_obj_align(h_write, label_txt2, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
 	// Create read/write access button.
 	lv_obj_t *btn_write_access = lv_btn_create(h_write, NULL);
@@ -794,7 +794,7 @@ static lv_res_t _create_window_usb_tools(lv_obj_t *parent)
 	lv_obj_set_width(h2, (LV_HOR_RES / 9) * 3);
 	lv_obj_set_click(h2, false);
 	lv_cont_set_layout(h2, LV_LAYOUT_OFF);
-	lv_obj_align(h2, h1, LV_ALIGN_OUT_RIGHT_TOP, LV_DPI * 17 / 29, 0);
+	lv_obj_align(h2, h1, LV_ALIGN_OUT_RIGHT_TOP, LV_DPI / 5, 0);
 
 	label_sep = lv_label_create(h2, NULL);
 	lv_label_set_static_text(label_sep, "");
