@@ -202,6 +202,8 @@ static lv_res_t _create_mbox_hid(usb_ctxt_t *usbs)
 	lv_label_set_recolor(lbl_tip, true);
 	lv_label_set_static_text(lbl_tip, "Note: To end it, press #C7EA46 L3# + #C7EA46 HOME# or remove the cable.");
 	lv_obj_set_style(lbl_tip, &hint_small_style);
+		lv_label_set_long_mode(lbl_tip, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(lbl_tip, lv_obj_get_width(lv_obj_get_parent(lbl_tip)) - LV_DPI / 3);
 
 	lv_mbox_add_btns(mbox, mbox_btn_map_dis, nyx_mbox_action);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 5);
@@ -296,6 +298,8 @@ static lv_res_t _create_mbox_ums(usb_ctxt_t *usbs)
 			"       or by removing the cable!#");
 	}
 	lv_obj_set_style(lbl_tip, &hint_small_style);
+		lv_label_set_long_mode(lbl_tip, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(lbl_tip, lv_obj_get_width(lv_obj_get_parent(lbl_tip)) - LV_DPI / 3);
 
 	lv_mbox_add_btns(mbox, mbox_btn_map_dis, nyx_mbox_action);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 5);
@@ -719,6 +723,8 @@ static lv_res_t _create_window_usb_tools(lv_obj_t *parent)
 		"#C7EA46 All operating systems are supported. Access is# #FF8000 Read/Write.#");
 
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn1, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
 	// Create RAW GPP button.
@@ -769,6 +775,8 @@ static lv_res_t _create_window_usb_tools(lv_obj_t *parent)
 		"Allows you to mount the eMMC/emuMMC.\n"
 		"#C7EA46 Default access is# #FF8000 read-only.#");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn_emu_gpp, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
 	lv_obj_t *h_write = lv_cont_create(h1, NULL);
@@ -823,6 +831,8 @@ static lv_res_t _create_window_usb_tools(lv_obj_t *parent)
 		"#C7EA46 Needs both Joy-Con in order to function.#");
 
 	lv_obj_set_style(label_txt4, &hint_small_style);
+		lv_label_set_long_mode(label_txt4, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt4, lv_obj_get_width(lv_obj_get_parent(label_txt4)) - LV_DPI / 3);
 	lv_obj_align(label_txt4, btn3, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 /*
 	// Create Touchpad button.
@@ -839,6 +849,8 @@ static lv_res_t _create_window_usb_tools(lv_obj_t *parent)
 		"Control the PC via the device\'s touchscreen.\n"
 		"#C7EA46 Two fingers tap acts like a# #FF8000 Right click##C7EA46 .#\n");
 	lv_obj_set_style(label_txt4, &hint_small_style);
+		lv_label_set_long_mode(label_txt4, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt4, lv_obj_get_width(lv_obj_get_parent(label_txt4)) - LV_DPI / 3);
 	lv_obj_align(label_txt4, btn4, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 */
 	return LV_RES_OK;
@@ -1555,6 +1567,8 @@ static void _create_tab_tools_emmc_sd_usb(lv_theme_t *th, lv_obj_t *parent)
 		"#C7EA46 Supports SD cards from# #FF8000 4GB# #C7EA46 and up. #"
 		"#FF8000 FAT32# #C7EA46 and ##FF8000 exFAT##C7EA46 .#");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
 	// Create Restore eMMC button.
@@ -1572,6 +1586,8 @@ static void _create_tab_tools_emmc_sd_usb(lv_theme_t *th, lv_obj_t *parent)
 		"#C7EA46 Supports SD cards from# #FF8000 4GB# #C7EA46 and up. #"
 		"#FF8000 FAT32# #C7EA46 and ##FF8000 exFAT##C7EA46 .#");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn2, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
 	// Create Misc container.
@@ -1609,6 +1625,8 @@ static void _create_tab_tools_emmc_sd_usb(lv_theme_t *th, lv_obj_t *parent)
 		"Allows you to partition the SD Card for using it with #C7EA46 emuMMC#,\n"
 		"#C7EA46 Android# and #C7EA46 Linux#. You can also flash Linux and Android.\n");
 	lv_obj_set_style(label_txt4, &hint_small_style);
+		lv_label_set_long_mode(label_txt4, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt4, lv_obj_get_width(lv_obj_get_parent(label_txt4)) - LV_DPI / 3);
 	lv_obj_align(label_txt4, btn3, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
 	// Create USB Tools button.
@@ -1625,6 +1643,8 @@ static void _create_tab_tools_emmc_sd_usb(lv_theme_t *th, lv_obj_t *parent)
 		"Mass storage can mount SD, eMMC and emuMMC. The\n"
 		"gamepad transforms the Switch into an input device.#");
 	lv_obj_set_style(label_txt4, &hint_small_style);
+		lv_label_set_long_mode(label_txt4, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt4, lv_obj_get_width(lv_obj_get_parent(label_txt4)) - LV_DPI / 3);
 	lv_obj_align(label_txt4, btn4, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 }
 
@@ -1670,6 +1690,8 @@ static void _create_tab_tools_arc_rcm_pkg12(lv_theme_t *th, lv_obj_t *parent)
 		"#C7EA46 It sets the archive bit to folders named with ##FF8000 .[ext]#\n"
 		"#FF8000 Use that option when you have corruption messages.#");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
 	// Create Fix touch calibration button.
@@ -1685,6 +1707,8 @@ static void _create_tab_tools_arc_rcm_pkg12(lv_theme_t *th, lv_obj_t *parent)
 		"Allows you to calibrate the touchscreen module.\n"
 		"#FF8000 This can fix any issues with touchscreen in Nyx and HOS.#");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn2, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
 	// Create Others container.
@@ -1750,6 +1774,8 @@ static void _create_tab_tools_arc_rcm_pkg12(lv_theme_t *th, lv_obj_t *parent)
 	free(txt_buf);
 
 	lv_obj_set_style(label_txt4, &hint_small_style);
+		lv_label_set_long_mode(label_txt4, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt4, lv_obj_get_width(lv_obj_get_parent(label_txt4)) - LV_DPI / 3);
 	lv_obj_align(label_txt4, btn3, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
 	label_sep = lv_label_create(h2, NULL);
@@ -1769,6 +1795,8 @@ static void _create_tab_tools_arc_rcm_pkg12(lv_theme_t *th, lv_obj_t *parent)
 		"Allows you to dump and decrypt pkg1 and pkg2 and further\n"
 		"split it up into their individual parts. It also dumps the kip1.");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn4, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 }
 

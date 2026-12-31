@@ -3192,6 +3192,8 @@ void create_tab_info(lv_theme_t *th, lv_obj_t *parent)
 	}
 
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
 	static lv_style_t line_style;
@@ -3224,6 +3226,8 @@ void create_tab_info(lv_theme_t *th, lv_obj_t *parent)
 		"Fuses contain info about the SoC/SKU and KFuses HDCP keys.\n"
 		"You can also see info about #C7EA46 DRAM#, #C7EA46 Screen# and #C7EA46 Touch panel#.");
 	lv_obj_set_style(label_txt4, &hint_small_style);
+		lv_label_set_long_mode(label_txt4, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt4, lv_obj_get_width(lv_obj_get_parent(label_txt4)) - LV_DPI / 3);
 	lv_obj_align(label_txt4, btn3, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
 	// Create Storage & Battery Info container.
@@ -3273,6 +3277,8 @@ void create_tab_info(lv_theme_t *th, lv_obj_t *parent)
 		"View info about the eMMC or microSD and their partition list.\n"
 		"Additionally you can benchmark read speeds.");
 	lv_obj_set_style(label_txt5, &hint_small_style);
+		lv_label_set_long_mode(label_txt5, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt5, lv_obj_get_width(lv_obj_get_parent(label_txt5)) - LV_DPI / 3);
 	lv_obj_align(label_txt5, btn5, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
 	line_sep = lv_line_create(h2, line_sep);
@@ -3298,5 +3304,7 @@ void create_tab_info(lv_theme_t *th, lv_obj_t *parent)
 		"View battery and battery charger related info.\n"
 		"Additionally you can dump battery charger's registers.\n");
 	lv_obj_set_style(label_txt6, &hint_small_style);
+		lv_label_set_long_mode(label_txt6, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt6, lv_obj_get_width(lv_obj_get_parent(label_txt6)) - LV_DPI / 3);
 	lv_obj_align(label_txt6, btn7, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 }

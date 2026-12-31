@@ -1530,6 +1530,8 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 	lv_label_set_recolor(label_txt2, true);
 	lv_label_set_static_text(label_txt2, "Customize #C7EA46 Theme# and #C7EA46 Accent# colors in Nyx.\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3 - 8);
 
 	// Create home screen settings list.
@@ -1564,6 +1566,8 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 		"#FF8000 All Configs:# #C7EA46 Combines More configs into Launch empty slots.#\n"
 		"#FF8000 Launch / More Configs:# #C7EA46 Uses the classic divided view.#");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_set_width(label_txt2, LV_HOR_RES * 2 / 5);
 	lv_obj_align(label_txt2, ddlist, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
@@ -1585,6 +1589,8 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 		"#C7EA46 This allows a total of 10 boot entries to be shown in Launch#\n"
 		"#C7EA46 and More Configs sections.#\n\n\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn2, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 12);
 
 	// Create the second column.
@@ -1605,6 +1611,8 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 		"Allows you to save the Switch and Joy-Con MAC addresses\n"
 		"and the LTKs associated with them. For #C7EA46 Android# and #C7EA46 Linux#.");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn3, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
 	line_sep = lv_line_create(sw_h3, line_sep);
@@ -1633,6 +1641,8 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 	lv_label_set_static_text(label_txt2, "Set the type of data verification done for backup and restore.\n"
 		"Can be canceled without losing the backup/restore.\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_set_width(label_txt2, LV_HOR_RES * 2 / 5);
 	lv_obj_align(label_txt2, ddlist2, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
@@ -1654,6 +1664,8 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 		"#C7EA46 The entered Date and Time will be converted to an offset#\n"
 		"#C7EA46 automatically. This will be also used for FatFS operations.#");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn5, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
 	// Enable save options button in status bar and set action.
@@ -1727,6 +1739,8 @@ void create_tab_options(lv_theme_t *th, lv_obj_t *parent)
 	lv_obj_t *label_txt2 = lv_label_create(sw_h2, NULL);
 	lv_label_set_static_text(label_txt2, "Choose which boot entry or payload to automatically boot\nwhen injecting.");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3 - 4);
 
 	lv_obj_t *line_sep = lv_line_create(sw_h2, NULL);
@@ -1772,6 +1786,8 @@ void create_tab_options(lv_theme_t *th, lv_obj_t *parent)
 		"Set how long to show bootlogo when autoboot is enabled.\n"
 		"#C7EA46 You can press# #FF8000 VOL-# #C7EA46 during that time to enter hekate's menu.#\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_set_width(label_txt2, LV_HOR_RES * 2 / 5);
 	lv_obj_align(label_txt2, ddlist, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
@@ -1790,6 +1806,8 @@ void create_tab_options(lv_theme_t *th, lv_obj_t *parent)
 		"if higher firmware. It is now a global config and set\n"
 		"at auto by default. (ON: Auto)\n\n\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn2, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 12);
 
 	label_sep = lv_label_create(sw_h3, NULL);
@@ -1805,6 +1823,8 @@ void create_tab_options(lv_theme_t *th, lv_obj_t *parent)
 		"When Shutdown is used from HOS, the device wakes up after\n"
 		"15s. Enable this to automatically power off on the next\npayload injection.");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn3, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 12);
 
 	line_sep = lv_line_create(sw_h3, line_sep);
@@ -1827,6 +1847,8 @@ void create_tab_options(lv_theme_t *th, lv_obj_t *parent)
 	label_txt2 = lv_label_create(sw_h3, NULL);
 	lv_label_set_static_text(label_txt2, "Set backlight brightness.\n\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, label_txt, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
 	line_sep = lv_line_create(sw_h3, line_sep);
@@ -1843,6 +1865,8 @@ void create_tab_options(lv_theme_t *th, lv_obj_t *parent)
 		"If #FF8000 FSS0# is used in the selected boot entry, the reboot 2 payload\n"
 		"binary will be checked and forced to be updated to hekate.\n\n\n\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
+		lv_label_set_long_mode(label_txt2, LV_LABEL_LONG_BREAK);
+		lv_obj_set_width(label_txt2, lv_obj_get_width(lv_obj_get_parent(label_txt2)) - LV_DPI / 3);
 	lv_obj_align(label_txt2, btn4, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 12);
 
 	// Set default loaded states.

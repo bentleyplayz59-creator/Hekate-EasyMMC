@@ -1250,8 +1250,13 @@ void nyx_create_onoff_button(lv_theme_t *th, lv_obj_t *parent, lv_obj_t *btn, co
 	lv_btn_set_toggle(btn, true);
 
 	lv_label_set_text(label_btn, btn_name);
+	// Reserve a dedicated right-hand area for the ON/OFF state so it never
+	// overlaps the setting name on narrow Nyx layouts.
+	lv_label_set_long_mode(label_btn, LV_LABEL_LONG_BREAK);
+	lv_obj_set_width(label_btn, lv_obj_get_width(btn) - (LV_DPI * 9 / 10));
 
 	lv_label_set_text(label_btnsw, "#D0D0D0 OFF#");
+	lv_obj_set_width(label_btnsw, LV_DPI * 7 / 10);
 	lv_obj_align(label_btn, btn, LV_ALIGN_IN_LEFT_MID, LV_DPI / 4, 0);
 	lv_obj_align(label_btnsw, btn, LV_ALIGN_IN_RIGHT_MID, -LV_DPI / 4, -LV_DPI / 10);
 
