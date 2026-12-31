@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euxo pipefail
           apt-get update
-          apt-get install -y --no-install-recommends build-essential ca-certificates git zip file
+          apt-get install -y --no-install-recommends build-essential git zip file
           rm -rf /var/lib/apt/lists/*
 
       - name: Diagnose toolchain and compile
@@ -82,7 +82,7 @@ jobs:
             echo "===== Build ====="
           } 2>&1 | tee build.log
 
-          make -j"$(nproc)" V=1 2>&1 | tee -a build.log
+          make V=1 2>&1 | tee -a build.log
 
           {
             echo
