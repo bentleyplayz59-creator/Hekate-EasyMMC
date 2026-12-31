@@ -1776,7 +1776,8 @@ void create_tab_tools(lv_theme_t *th, lv_obj_t *parent)
 {
 	lv_obj_t *tv = lv_tabview_create(parent, NULL);
 
-	lv_obj_set_size(tv, LV_HOR_RES, 572);
+	lv_obj_set_size(tv, LV_HOR_RES - (LV_DPI * 24 / 100), 572);
+	lv_obj_align(tv, NULL, LV_ALIGN_CENTER, 0, 0);
 
 	static lv_style_t tabview_style;
 	lv_style_copy(&tabview_style, th->tabview.btn.rel);
