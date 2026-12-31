@@ -2129,19 +2129,26 @@ static void _create_tab_home(lv_theme_t *th, lv_obj_t *parent)
 	lv_label_set_text(label_btn2, btn_colored_text);
 	lv_obj_align(label_btn2, NULL, LV_ALIGN_IN_TOP_MID, 0, 152);
 
-	// Create bottom right power buttons.
+	// Keep the four bottom actions in a fixed, non-overlapping row.
+	lv_obj_t *btn_nyx_settings = btn_nyx_options;
+	lv_obj_t *btn_reload = lv_btn_create(parent, NULL);
 	lv_obj_t *btn_reboot = lv_btn_create(parent, NULL);
 	lv_obj_t *btn_power_off = lv_btn_create(parent, NULL);
-	lv_obj_t *btn_reload = lv_btn_create(parent, NULL);
 
-	_create_text_button(th, NULL, btn_power_off, SYMBOL_POWER" Power Off", _create_mbox_poweroff);
-	lv_obj_align(btn_power_off, NULL, LV_ALIGN_IN_BOTTOM_RIGHT, -LV_DPI / 4, -LV_DPI / 12);
+	lv_obj_set_size(btn_nyx_settings, 145, 44);
+	lv_obj_set_pos(btn_nyx_settings, 8, 594);
 
-	_create_text_button(th, NULL, btn_reboot, SYMBOL_REBOOT" Reboot", _create_mbox_reboot);
-	lv_obj_align(btn_reboot, btn_power_off, LV_ALIGN_OUT_LEFT_MID, 0, 0);
+	_create_text_button(th, parent, btn_reload, SYMBOL_REFRESH" Reload", _create_mbox_reload);
+	lv_obj_set_size(btn_reload, 145, 44);
+	lv_obj_set_pos(btn_reload, 158, 594);
 
-	_create_text_button(th, NULL, btn_reload, SYMBOL_REFRESH" Reload", _create_mbox_reload);
-	lv_obj_align(btn_reload, btn_reboot, LV_ALIGN_OUT_LEFT_MID, 0, 0);
+	_create_text_button(th, parent, btn_reboot, SYMBOL_REBOOT" Reboot", _create_mbox_reboot);
+	lv_obj_set_size(btn_reboot, 145, 44);
+	lv_obj_set_pos(btn_reboot, 308, 594);
+
+	_create_text_button(th, parent, btn_power_off, SYMBOL_POWER" Power Off", _create_mbox_poweroff);
+	lv_obj_set_size(btn_power_off, 155, 44);
+	lv_obj_set_pos(btn_power_off, 458, 594);
 }
 
 static lv_res_t _save_options_action(lv_obj_t *btn)
