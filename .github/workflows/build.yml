@@ -49,6 +49,8 @@ jobs:
           export DEVKITARM="$DEVKITPRO/devkitARM"
           export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
 
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
           {
             echo "===== Build environment ====="
             date -u
