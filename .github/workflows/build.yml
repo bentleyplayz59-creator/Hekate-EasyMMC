@@ -21,6 +21,8 @@ jobs:
   build:
     name: Compile Hekate and Nyx
     runs-on: ubuntu-24.04
+    container:
+      image: devkitpro/devkitarm:20260610
     timeout-minutes: 30
     steps:
       - name: Check out source
@@ -28,51 +30,13 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Cache APT packages
-        uses: actions/cache@v4
-        with:
-          path: /var/cache/apt/archives
-          key: apt-${{ runner.os }}-ubuntu-24.04-build-deps-v2
-
-      - name: Install build dependencies
-        run: |
-          set -euxo pipefail
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            build-essential ca-certificates curl git wget gnupg zip
-
-      - name: Configure devkitPro package repository
+      - name: Install build utilities
         shell: bash
         run: |
           set -euxo pipefail
-          sudo mkdir -p /usr/share/keyrings
-          sudo wget -nv -U 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36' -O /usr/share/keyrings/devkitpro-pub.gpg \
-            https://apt.devkitpro.org/devkitpro-pub.gpg
-          echo "deb [signed-by=/usr/share/keyrings/devkitpro-pub.gpg] https://apt.devkitpro.org stable main" \
-            | sudo tee /etc/apt/sources.list.d/devkitpro.list
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends devkitpro-pacman
-          if [ ! -e /etc/mtab ]; then
-            sudo ln -s /proc/self/mounts /etc/mtab
-          fi
-          echo "devkitPro package manager:"
-          command -v dkp-pacman
-          dkp-pacman --version || true
-
-      - name: Restore devkitPro toolchain cache
-        uses: actions/cache@v4
-        id: devkitpro-cache
-        with:
-          path: /opt/devkitpro
-          key: devkitpro-${{ runner.os }}-ubuntu-24.04-devkitarm-v2
-
-      - name: Install devkitARM toolchain
-        if: steps.devkitpro-cache.outputs.cache-hit != 'true'
-        shell: bash
-        run: |
-          set -euxo pipefail
-          sudo dkp-pacman -Sy --noconfirm
-          sudo dkp-pacman -S --needed --noconfirm devkitARM
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential ca-certificates git zip file
+          rm -rf /var/lib/apt/lists/*
 
       - name: Diagnose toolchain and compile
         id: compile
